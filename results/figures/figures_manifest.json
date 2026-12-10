@@ -1,0 +1,14 @@
+{
+  "metrics_csv": "results/metrics.csv",
+  "metrics_sha256": "bb90c438501ec92900678d3765c24b4a9f5adcb71101541611b5ecb93e745672",
+  "fairness_csv": "results/fairness_by_corruption.csv",
+  "fairness_sha256": "1e92a85d4768dd5f199fa3769621c37a706b9c81f3c3e9e603f78ef66f6df7f2",
+  "drift_csv": "results/drift_report.csv",
+  "drift_sha256": "9c77989a4a8a13e7b33983e4f3cc693af97d2166d1a94006a37e98c8b567356c",
+  "figures": [
+    "accuracy_vs_severity.png",
+    "fairness_by_corruption.png",
+    "ece_calibration.png",
+    "drift_trend.png"
+  ]
+}
