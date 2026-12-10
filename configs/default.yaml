@@ -1,0 +1,43 @@
+# 默认实验配置
+# 所有脚本应读取本文件，保证一键复现参数一致
+dataset:
+  name: retinamnist
+  size: 28
+  download: true
+  root: ./data
+
+model:
+  name: small_cnn          # 可选 small_cnn / resnet18
+  pretrained: false
+  ckpt: ./results/baseline.pt
+
+train:
+  seed: 42
+  epochs: 30
+  batch_size: 64
+  learning_rate: 0.001
+  optimizer: adam
+  loss: weighted_ce        # 可选 ce / weighted_ce / ordinal
+
+corruption:
+  source: medmnistc_api    # 不下载 Zenodo 整包，实时生成
+  types: all               # 可选 all / noise / blur / color / digital / task
+  severities: [1, 2, 3, 4, 5]
+  backend: auto              # auto / medmnistc_api / cv2_fallback
+  api_version: "medmnistc==0.1.0 / cv2_fallback_v1"
+
+evaluate:
+  metrics:
+    - accuracy
+    - balanced_accuracy
+    - qwk
+    - ece
+    - psi
+  temperature_scaling: true
+  repeats: 3
+  subgroup_axis: corruption_type
+
+output:
+  results_dir: ./results
+  figures_dir: ./results/figures
+  metrics_csv: ./results/metrics.csv
