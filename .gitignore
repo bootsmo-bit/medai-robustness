@@ -1,0 +1,35 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets and machine-specific config
+.env
+*.local.yaml
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw data: fetch via README instead of committing
+# (retinamnist.npz is intentionally kept in the repo for one-click review;
+#  remove the negation below if you prefer download-only.)
+data/*.npz
+!data/retinamnist.npz
+
+# Large / generated model weights (regenerate via train_baseline.py)
+# Keep the three reported seeds for reproducibility of the published figures.
+# *.pt
+
+# Temporary experiment outputs
+results/smoke/
+results/smoke_*
+*.log
