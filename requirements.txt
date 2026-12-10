@@ -1,0 +1,18 @@
+# pip 依赖模板（与 environment.yml 配套）
+# 生成锁定版本：pip freeze > requirements_locked.txt
+#
+# 注意：medmnistc 0.1.0 依赖 medmnist==3.0.1，两者版本必须匹配。
+# medmnistc 还依赖 Wand/ImageMagick；若无法安装 ImageMagick，脚本会自动使用
+# scripts/corruptions.py 中的 cv2_fallback 后端，并在结果 CSV 中标注来源。
+numpy==1.26.4
+pandas==2.2.2
+matplotlib==3.9.2
+scikit-learn==1.5.2
+seaborn==0.13.2
+tqdm==4.66.5
+opencv-python==4.10.0.84   # medmnistc 依赖 opencv-python，避免与 headless 版冲突
+pyyaml==6.0.2
+medmnist==3.0.1
+medmnistc==0.1.0
+# torch / torchvision 建议通过 conda 或 PyTorch 官网命令安装，以避免 CUDA 版本冲突：
+# pip install torch==2.3.1 torchvision==0.18.1 --index-url https://download.pytorch.org/whl/cpu
