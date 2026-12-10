@@ -1,0 +1,31 @@
+# 环境模板：基于 MedMNIST-C 的医疗影像 AI 鲁棒性与公平性评测系统
+# 说明：以下版本为写作时建议锁定的基准版本；实际跑通后请用
+#   conda env export --no-builds > environment_locked.yml
+# 生成你本机精确可用的锁定文件，并以锁定文件作为最终交付。
+#
+# 注意：medmnistc 0.1.0 依赖 medmnist==3.0.1；它还依赖 Wand/ImageMagick。
+# Windows 若无法安装 ImageMagick，评测脚本会自动回退到基于 OpenCV 的
+# cv2_fallback 腐蚀后端，并在 results/metrics.csv 的 corruption_source 列注明。
+name: medai-robustness
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytorch=2.3.1
+  - torchvision=0.18.1
+  - cpuonly  # 无 GPU 时保留；有 CUDA 环境请删除本行并改用对应 cudatoolkit
+  - numpy=1.26.4
+  - pandas=2.2.2
+  - matplotlib=3.9.2
+  - scikit-learn=1.5.2
+  - jupyterlab=4.2.5
+  - pip:
+      - medmnist==3.0.1
+      - medmnistc==0.1.0
+      - opencv-python==4.10.0.84  # medmnistc 依赖 opencv-python，避免与 headless 版冲突
+      - seaborn==0.13.2
+      - tqdm==4.66.5
+      - pyyaml==6.0.2
