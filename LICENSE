@@ -1,0 +1,44 @@
+MIT License
+
+Copyright (c) 2026 Course project: Medical AI Robustness & Fairness Evaluation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+DATA AND THIRD-PARTY ASSETS (not covered by the MIT License above)
+-------------------------------------------------------------------------------
+
+RetinaMNIST / MedMNIST dataset
+  - License: CC BY 4.0 (MedMNIST; DermaMNIST is the only CC BY-NC subset and
+    is NOT used in this project).
+  - Source: https://medmnist.com/v1
+  - Citation: Yang et al., "MedMNIST v2 - A large-scale lightweight benchmark
+    for 2D and 3D biomedical image classification", Scientific Data, 2023.
+  - Note: educational / rapid-prototyping use only; NOT intended for clinical use.
+
+Corruption definitions (MedMNIST-C)
+  - Source: Di Salvo, Doerrich, Ledig, "MedMNIST-C: Comprehensive benchmark
+    and improved classifier robustness by simulating realistic image
+    corruptions", MICCAI 2024 Workshop / arXiv:2406.17536.
+  - In this project corruptions are generated locally by scripts/corruptions.py
+    (official medmnistc API when available, otherwise an OpenCV fallback that
+    mirrors the same corruption names and severities). The actual backend used
+    is recorded per row in results/metrics.csv (column: corruption_source).
+
+No real patient data is used anywhere in this repository.
